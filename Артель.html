@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <script>try{if(localStorage.getItem('artel_theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+  <meta charset="utf-8"/>
+  <title>
+   Артель
+  </title>
+  <link href="icon30x40.png" rel="icon" type="image/png"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <link href="artel.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <meta content="cover" name="claude:viewport-fit-sides"/>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=Unbounded:wght@500;700&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
+  </script>
+  <div class="wrap">
+   <header>
+    <a class="logo" href="#catalog">
+     Артель
+    </a>
+    <nav>
+     <a class="tab" href="Креативная карта Мирного.html">
+      Креаторы
+     </a>
+     <button class="tab" data-view="catalog" id="tab-catalog">
+      Витрина
+     </button>
+     <button class="tab" data-view="cabinet" id="tab-cabinet">
+      Кабинет продавца
+     </button>
+     <button class="tab" data-view="buyer" id="tab-buyer">
+      Покупатель
+     </button>
+    </nav>
+    <a class="btn ghost small" href="Креативная карта Мирного.html" style="text-decoration:none">
+     Креативная карта Мирного
+    </a>
+    <button class="btn ghost small" id="themeToggle" type="button" aria-label="Сменить тему">
+     Тёмная тема
+    </button>
+    <button class="btn ghost small" id="userBtn">
+     Войти
+    </button>
+    <button class="btn small" id="cartBtn">
+     Корзина &middot; 0
+    </button>
+   </header>
+   <main id="view-catalog">
+    <div class="catalog-intro-frame">
+     <h1>
+      Работы живых авторов, без посредников
+     </h1>
+     <p class="lead">
+      Украшения, одежда и обувь, сувениры, изделия из дерева и керамики, музыкальные инструменты. Автор ставит цену сам и получает выручку целиком. Покупатель сразу получает файл.
+     </p>
+     <div class="tools">
+      <input aria-label="Поиск" id="q" placeholder="Название или автор" style="flex:1;min-width:180px" type="search"/>
+      <select aria-label="Поселение" id="setSel">
+      </select>
+      <select aria-label="Сортировка" id="sort">
+       <option value="new">
+        Сначала новые
+       </option>
+       <option value="asc">
+        Подешевле
+       </option>
+       <option value="desc">
+        Подороже
+       </option>
+      </select>
+     </div>
+     <div class="chips" id="chips" style="margin-bottom:18px">
+     </div>
+    </div>
+    <div class="grid" id="grid">
+    </div>
+   </main>
+   <main hidden="" id="view-product">
+    <button class="btn ghost small" id="backCatalog" type="button">
+     &larr; Назад в витрину
+    </button>
+    <section class="product-page panel" id="productPage">
+    </section>
+   </main>
+   <main hidden="" id="view-profile">
+    <section class="panel profile-head">
+     <div class="profile-identity">
+      <img alt="Аватар профиля" class="profile-avatar" id="profileAvatar" src=""/>
+      <div>
+       <h1 id="profileName">
+        Мой профиль
+       </h1>
+       <p class="lead" id="profileRole">
+       </p>
+       <p class="meta" id="profileMail">
+       </p>
+      </div>
+     </div>
+     <div class="profile-settings">
+      <label class="btn ghost small avatar-upload">
+       Изменить аватар
+       <input accept="image/*" hidden="" id="avatarInput" type="file"/>
+      </label>
+     </div>
+    </section>
+    <section class="panel profile-section" hidden="" id="sellerProfile">
+     <div class="profile-section-title">
+      <div>
+       <h2>
+        Мои товары
+       </h2>
+       <p class="meta">
+        Ваши опубликованные работы на витрине
+       </p>
+      </div>
+      <button class="btn" id="addProductFromProfile" type="button">
+       ＋ Добавить товар
+      </button>
+     </div>
+     <div id="sellerProducts">
+     </div>
+    </section>
+    <section class="panel profile-section" hidden="" id="buyerProfile">
+     <h2>
+      Активные чаты с продавцами
+     </h2>
+     <div id="profileBuyerChats">
+     </div>
+     <h2 class="profile-subtitle">
+      Купленные товары
+     </h2>
+     <div id="profileBuyerPurchases">
+     </div>
+    </section>
+    <button class="btn ghost" id="profileLogout" type="button">
+     Выйти из аккаунта
+    </button>
+   </main>
+   <main hidden="" id="view-buyer">
+    <h1>
+     Профиль покупателя
+    </h1>
+    <p class="lead">
+     Ваши переписки, покупки и отзывы собраны в одном месте.
+    </p>
+    <section class="panel buyer-section">
+     <h2>
+      Активные чаты с продавцами
+     </h2>
+     <div id="buyerChats">
+     </div>
+    </section>
+    <section class="panel buyer-section">
+     <h2>
+      Купленные товары
+     </h2>
+     <div id="buyerPurchases">
+     </div>
+    </section>
+   </main>
+   <main hidden="" id="view-cabinet">
+    <h1>
+     Кабинет креатора
+    </h1>
+    <p class="lead">
+     Выложите работу на витрину и посмотрите, как выручка распределилась между вашими работами и авторами студии.
+    </p>
+    <div class="panel" hidden="" id="gate">
+     <h2>
+      Сначала зарегистрируйтесь
+     </h2>
+     <p class="meta">
+      Кабинет доступен зарегистрированным пользователям: загрузка файлов, выгрузка таблицы и новые работы.
+     </p>
+     <button class="btn" id="gateBtn">
+      Регистрация
+     </button>
+    </div>
+    <div hidden="" id="cab">
+     <div class="two">
+      <section class="panel">
+       <h2>
+        Новая работа
+       </h2>
+       <form class="f" id="addForm">
+        <label>
+         Название
+         <input id="wTitle" maxlength="60" required="">
+         </input>
+        </label>
+        <label>
+         Категория
+         <select id="wCat">
+         </select>
+        </label>
+        <label>
+         Поселение
+         <select id="wPlace">
+         </select>
+        </label>
+        <label>
+         Цена, ₽
+         <input id="wPrice" min="1" required="" step="1" type="number" value="500"/>
+        </label>
+        <label>
+         Описание
+         <textarea id="wDesc" maxlength="160" rows="2"></textarea>
+        </label>
+        <label>
+         Картинка товара
+         <input accept="image/png,image/jpeg,image/webp" id="wImg" type="file"/>
+         <img alt="Предпросмотр картинки" class="work-img-preview" hidden="" id="wImgPreview" src=""/>
+        </label>
+        <button class="btn" type="submit">
+         Выложить на витрину
+        </button>
+       </form>
+      </section>
+      <section class="panel">
+       <h2>
+        Разбор продаж
+       </h2>
+       <p class="meta">
+        Загрузите два файла (.xlsx или .csv). Выручка из продаж будет распределена по работам, авторам и категориям.
+       </p>
+       <div class="f">
+        <div class="drop" id="dropA">
+         <strong>
+          1. Продажи
+         </strong>
+         <span class="note">
+          Колонки: дата, код работы, покупатель, сумма
+         </span>
+         <input accept=".xlsx,.xls,.csv" id="fileA" type="file"/>
+        </div>
+        <div class="drop" id="dropB">
+         <strong>
+          2. Код работ
+         </strong>
+         <span class="note">
+          Колонки: код, название, автор, категория
+         </span>
+         <input accept=".xlsx,.xls,.csv" id="fileB" type="file"/>
+        </div>
+        <div class="actions" style="margin:0">
+         <button class="btn" disabled="" id="runBtn">
+          Обработать
+         </button>
+         <button class="btn ghost" id="sampleBtn">
+          Загрузить пример
+         </button>
+        </div>
+       </div>
+      </section>
+     </div>
+     <div hidden="" id="result">
+      <section class="panel">
+       <h2>
+        Итоги
+       </h2>
+       <div class="kpis" id="kpis">
+       </div>
+       <div class="two">
+        <div>
+         <h2 style="font-size:15px">
+          Выручка по работам
+         </h2>
+         <div class="bars" id="barsWork">
+         </div>
+        </div>
+        <div>
+         <h2 style="font-size:15px">
+          Выручка по авторам
+         </h2>
+         <div class="bars alt" id="barsAuthor">
+         </div>
+        </div>
+       </div>
+      </section>
+      <section class="panel">
+       <h2>
+        Таблица распределения
+       </h2>
+       <div class="actions">
+        <button class="btn small" id="csvBtn">
+         Скачать CSV
+        </button>
+        <button class="btn small ghost" id="xlsxBtn">
+         Скачать XLSX
+        </button>
+        <button class="btn small ghost" id="copyBtn">
+         Скопировать
+        </button>
+       </div>
+       <div class="scroll">
+        <table id="tbl">
+        </table>
+       </div>
+      </section>
+      <section class="panel">
+       <h2>
+        Некорректные данные
+       </h2>
+       <p class="meta">
+        Эти строки не попали в расчёт. Исправьте их в исходном файле и загрузите заново.
+       </p>
+       <div class="scroll">
+        <table id="bad">
+        </table>
+       </div>
+      </section>
+     </div>
+    </div>
+   </main>
+  </div>
+  <aside class="drawer" hidden="" id="cartPanel">
+   <div class="row" style="margin:0;padding:0">
+    <h2 style="margin:0">
+     Корзина
+    </h2>
+    <button class="btn ghost small" id="cartClose">
+     Закрыть
+    </button>
+   </div>
+   <div class="items" id="cartItems">
+   </div>
+   <div class="meta cart-count" id="cartCount"></div>
+   <div class="row">
+    <span>
+     Итого
+    </span>
+    <span class="price" id="cartTotal">
+     0 ₽
+    </span>
+   </div>
+   <button class="btn" id="checkout">
+    Оформить заказ
+   </button>
+   <p class="note">
+    Демонстрационная версия: оплата не подключена.
+   </p>
+  </aside>
+  <aside class="drawer" hidden="" id="authPanel">
+   <div class="row" style="margin:0;padding:0">
+    <h2 id="authTitle" style="margin:0">
+     Регистрация
+    </h2>
+    <button class="btn ghost small" id="authClose">
+     Закрыть
+    </button>
+   </div>
+   <div class="auth-switch">
+    <button class="btn ghost small" id="authModeToggle" type="button">
+     Уже есть аккаунт? Войти
+    </button>
+   </div>
+   <form class="f" id="authForm">
+    <label>
+     Имя или псевдоним
+     <input id="aName" maxlength="40" required=""/>
+    </label>
+    <label>
+     Эл. почта
+     <input id="aMail" required="" type="email"/>
+    </label>
+    <label>
+     Пароль
+     <input id="aPass" minlength="8" placeholder="Не короче 8 символов" required="" type="password"/>
+    </label>
+    <label>
+     Роль
+     <select id="aRole">
+      <option value="author">
+       Продавец &mdash; размещаю товары
+      </option>
+      <option value="buyer">
+       Покупатель
+      </option>
+     </select>
+    </label>
+    <button class="btn" type="submit">
+     Создать аккаунт
+    </button>
+   </form>
+   <button class="text-link forgot-link" id="forgotOpen" type="button">
+    Забыли пароль?
+   </button>
+   <form class="f" hidden="" id="forgotForm">
+    <p class="meta">
+     Демо-режим: восстановление меняет пароль только в этом браузере и не отправляет письмо.
+    </p>
+    <label>
+     Электронная почта
+     <input id="forgotMail" required="" type="email"/>
+    </label>
+    <label>
+     Новый пароль
+     <input id="forgotPass" minlength="6" required="" type="password"/>
+    </label>
+    <button class="btn" type="submit">
+     Сохранить новый пароль
+    </button>
+   </form>
+   <button class="btn ghost" hidden="" id="logoutBtn">
+    Выйти
+   </button>
+   <p class="note">
+    Данные хранятся только в этом браузере.
+   </p>
+  </aside>
+  <div aria-labelledby="chatTitle" aria-modal="true" class="chat-modal" hidden="" id="chatModal" role="dialog">
+   <div class="chat-box">
+    <div class="chat-head">
+     <div>
+      <strong id="chatTitle">
+       Чат с продавцом
+      </strong>
+      <div class="meta" id="chatProduct">
+      </div>
+     </div>
+     <button class="btn ghost small" id="chatClose" type="button">
+      Закрыть
+     </button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+     <div class="empty">
+      Начните разговор с продавцом
+     </div>
+    </div>
+    <form class="chat-form" id="chatForm">
+     <textarea id="chatInput" maxlength="1000" placeholder="Напишите сообщение продавцу&hellip;" required="" rows="3"></textarea>
+     <button class="btn" type="submit">
+      Отправить
+     </button>
+    </form>
+    <p class="note">
+     Демонстрационный чат: сообщения сохраняются только в этом браузере. Чтобы продавец мог получать их на другом устройстве, платформе понадобится серверная часть.
+    </p>
+   </div>
+  </div>
+  <script>
+   (function(){
+  var CATS=['Украшения','Одежда и обувь','Сувениры','Дерево и керамика','Музыка','Аксессуары'];
+  var SET=['Мирный', 'Удачный', 'Айхал', 'Алмазный', 'Чернышевский', 'Светлый', 'Ботуобуя', 'Садынский', 'Чуонинский'];
+  var SLUG={
+    mirny:'Мирный', udachny:'Удачный', aykhal:'Айхал', almazny:'Алмазный', chernyshevsky:'Чернышевский', svetly:'Светлый', botuobuya:'Ботуобуя', sadynsky:'Садынский', chuona:'Чуонинский'
+  }
+  ;
+  var AP={
+    'Айсен Попов':'Мирный', 'Мария Охлопкова':'Удачный', 'Дмитрий Саввин':'Айхал', 'Нюргуяна Ефимова':'Светлый', 'Игорь Захаров':'Чернышевский'
+  }
+  ;
+  var PAL=[['#2563a6', '#60a5d8', '#dbeafe'], ['#2563a6', '#60a5d8', '#dbeafe'], ['#60a5d8', '#60a5d8', '#dbeafe'], ['#263445', '#64748b', '#93c5fd'], ['#263445', '#64748b', '#f1f5f9'], ['#60a5d8', '#60a5d8', '#dbeafe']];
+  var W=[
+['Кованый хомус','Мария Охлопкова','Музыка',2800,'Хомус с гладким язычком.','images/01.jpg'],
+['Куколки из меха и фетра','Нюргуяна Ефимова','Сувениры',1200,'Шесть фигурок в меховых капюшонах.','images/02.jpg'],
+['Нагрудное украшение с эмалью','Айсен Попов','Украшения',7500,'Нагрудник с подвесами, бисером и жемчугом.','images/03.jpg'],
+['Подвески с конским волосом','Дмитрий Саввин','Сувениры',900,'Деревянные медальоны с орнаментом.','images/04.jpg'],
+['Кожаная сумка с бисером','Нюргуяна Ефимова','Аксессуары',6900,'Сумка с бисерной вышивкой на клапане.','images/05.jpg'],
+['Свадебный набор с бисером','Айсен Попов','Украшения',9800,'Нагрудное украшение и венец с подвесами.','images/06.jpg'],
+['Панно из замши и меха','Игорь Захаров','Сувениры',2400,'Аппликация в меховой окантовке.','images/07.jpg'],
+['Унты с меховым низом','Дмитрий Саввин','Одежда и обувь',12500,'Унты с вышитой каймой.','images/08.jpg'],
+['Деревянные чороны','Игорь Захаров','Дерево и керамика',5200,'Пять сосудов с резным орнаментом.','images/09.jpg'],
+['Керамические фигуры','Нюргуяна Ефимова','Дерево и керамика',3600,'Парные фигуры ручной лепки.','images/10.jpg'],
+['Оберег с оленем','Мария Охлопкова','Сувениры',1800,'Рельефный оберег с мехом и бисером.','images/11.jpg'],
+['Серебряные серьги','Айсен Попов','Украшения',4200,'Набор серёг с подвесами.','images/12.jpg']
+].map(function(w,i){return {code:'A-'+String(101+i),title:w[0],author:w[1],cat:w[2],price:w[3],desc:w[4],img:w[5],place:AP[w[1]]||'',t:11-i}});
+  var S={
+    works:W, cart:[], qty:{}, user:null, cat:'Все', set:'', data:{
+      a:null, b:null
+    }
+    , res:null
+  }
+  ;
+  try{
+    var u=localStorage.getItem('artel_user');
+    if(u)S.user=JSON.parse(u);
+    var ws=localStorage.getItem('artel_works_v2');
+    if(ws)S.works=JSON.parse(ws)
+  }
+   catch(e){
+  }
+  var $=function(id){
+    return document.getElementById(id)
+  }
+  ;
+  async function api(path,options){var o=options||{};o.credentials='same-origin';o.headers=Object.assign({'Content-Type':'application/json'},o.headers||{});var r=await fetch('/api'+path,o);var d=await r.json();if(!r.ok)throw new Error(d.error||'Ошибка сервера');return d;}
+
+  function esc(s){
+    return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function rub(n){return Math.round(n).toLocaleString('ru-RU')+' ₽'}
+function toast(m){var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2600)}
+function save(){try{localStorage.setItem('artel_works_v2',JSON.stringify(S.works));localStorage.setItem('artel_user',JSON.stringify(S.user))}catch(e){}}
+
+function cover(w){
+  if(w.img)return '<img src="'+esc(w.img)+'" alt="'+esc(w.title)+'" loading="lazy">';
+  var p=PAL[CATS.indexOf(w.cat)%PAL.length],n=parseInt(String(w.code).replace(/\D/g,''))||7,s='';
+  s+='<rect width="400" height="300" fill="'+p[2]+'"/>';
+  for(var i=0;i<5;i++){var x=(n*37*(i+1))%400,y=(n*53*(i+2))%300,r=30+(n*(i+3))%70,c=p[i%2];
+    s+=i%2?'<rect x="'+(x-r/2)+'" y="'+(y-r/2)+'" width="'+r*1.4+'" height="'+r+'" fill="'+c+'" opacity=".85" transform="rotate('+(n*i%40)+' '+x+' '+y+')"/>':'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity=".9"/>'}
+  return '<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+s+'</svg>';
+}
+
+function renderChips(){
+  $('chips').innerHTML=['Все'].concat(CATS).map(function(c){return '<button class="chip" data-c="'+c+'" aria-pressed="'+(S.cat===c)+'">'+c+'</button>'}).join('');
+}
+var THEME_KEY='artel_theme';
+function getTheme(){try{return localStorage.getItem(THEME_KEY)==='dark'?'dark':'light'}catch(e){return 'light'}}
+function applyTheme(th){var r=document.documentElement;if(th==='dark')r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');var b=$('themeToggle');if(b)b.textContent=th==='dark'?'Светлая тема':'Тёмная тема'}
+applyTheme(getTheme());
+$('themeToggle').onclick=function(){var n=getTheme()==='dark'?'light':'dark';try{localStorage.setItem(THEME_KEY,n)}catch(e){}applyTheme(n)};
+window.addEventListener('storage',function(e){if(e.key===THEME_KEY)applyTheme(getTheme())});
+function qtyOf(c){return S.qty[c]||0}
+function setQty(code,n){n=Math.max(0,Math.min(99,n));if(n)S.qty[code]=n;else delete S.qty[code];S.cart=Object.keys(S.qty);renderCart();syncSlots()}
+function slotHtml(code,page){var n=qtyOf(code),q=esc(code);
+  if(!n)return '<button class="btn'+(page?'':' small')+' cart-add" data-add="'+q+'" type="button">В корзину</button>';
+  return '<div class="stepper'+(page?' big':'')+'"><button type="button" data-dec="'+q+'" aria-label="Убрать одну штуку">\u2212</button><span class="qty" aria-live="polite">'+n+' шт.</span><button type="button" data-inc="'+q+'" aria-label="Добавить ещё одну">+</button></div>'+(page?'<button class="btn" data-opencart="1" type="button">Перейти в корзину</button>':'')}
+function syncSlots(){Array.prototype.forEach.call(document.querySelectorAll('[data-slot]'),function(s){s.innerHTML=slotHtml(s.getAttribute('data-slot'),s.getAttribute('data-page')==='1')})}
+function renderGrid(){
+  var q=$('q').value.trim().toLowerCase(),list=S.works.filter(function(w){return (S.cat==='Все'||w.cat===S.cat)&&(!S.set||w.place===S.set)&&(!q||(w.title+' '+w.author).toLowerCase().indexOf(q)>-1)});
+  var so=$('sort').value;list.sort(function(a,b){return so==='asc'?a.price-b.price:so==='desc'?b.price-a.price:b.t-a.t});
+  $('grid').innerHTML=list.length?list.map(function(w){return '<article class="card"><div class="cover">'+cover(w)+'<span class="code">'+esc(w.code)+'</span></div><div class="body"><h3>'+esc(w.title)+'</h3><div class="meta">'+esc(w.author)+' · '+esc(w.cat)+'</div>'+(w.place?'<div class="meta">Поселение: '+esc(w.place)+'</div>':'')+(w.desc?'<div class="meta">'+esc(w.desc)+'</div>':'')+'<div class="row"><span class="price">'+rub(w.price)+'</span></div><div class="card-actions"><div class="cart-slot" data-slot="'+esc(w.code)+'">'+slotHtml(w.code)+'</div><button class="btn ghost small" data-detail="'+esc(w.code)+'" type="button">Подробнее о товаре</button></div></div></article>'}).join(''):'<div class="empty" style="grid-column:1/-1">Ничего не найдено. Измените запрос или категорию.</div>';
+}
+function renderCart(){
+  var items=S.cart.map(function(c){return S.works.filter(function(w){return w.code===c})[0]}).filter(Boolean);
+  var pieces=items.reduce(function(s,w){return s+qtyOf(w.code)},0),tot=items.reduce(function(s,w){return s+w.price*qtyOf(w.code)},0);
+  $('cartBtn').textContent='Корзина · '+pieces;
+  $('cartItems').innerHTML=items.length?items.map(function(w){var n=qtyOf(w.code),q=esc(w.code);return '<div class="li"><div class="li-thumb">'+cover(w)+'</div><div class="li-info"><b class="li-title">'+esc(w.title)+'</b><span class="meta">'+esc(w.author)+'</span><span class="li-unit">'+rub(w.price)+' за шт.</span><div class="li-ctl"><div class="stepper small"><button type="button" data-dec="'+q+'" aria-label="Убрать одну штуку">\u2212</button><span class="qty">'+n+'</span><button type="button" data-inc="'+q+'" aria-label="Добавить ещё одну">+</button></div><button class="link-btn" type="button" data-rm="'+q+'">Удалить</button></div></div><b class="li-sum">'+rub(w.price*n)+'</b></div>'}).join(''):'<div class="empty">Корзина пуста</div>';
+  $('cartCount').textContent=items.length?('Товаров: '+pieces+' шт. · позиций: '+items.length):'';
+  $('cartTotal').textContent=rub(tot);$('checkout').disabled=!items.length;
+}
+
+
+function applyRoleTabs(){
+  var role=S.user&&S.user.role;
+  var c=$('tab-cabinet'),b=$('tab-buyer');
+  if(c)c.hidden=role!=='author';
+  if(b)b.hidden=role!=='buyer';
+}
+function show(v){
+  var role=S.user&&S.user.role;
+  if(v==='buyer'&&role==='author')v='cabinet';
+  else if(v==='cabinet'&&role==='buyer')v='buyer';
+  else if(!role&&(v==='cabinet'||v==='buyer')){v='catalog';if(location.hash==='#cabinet'||location.hash==='#buyer')history.replaceState(null,'',location.pathname+location.search)}
+  applyRoleTabs();
+  ['catalog','cabinet','buyer','product','profile'].forEach(function(n){var el=$('view-'+n);if(el)el.hidden=n!==v;var tab=$('tab-'+n);if(tab)tab.setAttribute('aria-current',String(n===v))});
+  if(v==='cabinet')renderCabinet();
+  if(v==='buyer')renderBuyerProfile();
+  if(v==='profile')renderProfile();
+}
+function route(){
+  var productMatch=/^#product\/(.+)$/.exec(location.hash);
+  if(productMatch){show('product');renderProduct(decodeURIComponent(productMatch[1]));return}
+  if(location.hash==='#cabinet'){show('cabinet');return}
+  if(location.hash==='#buyer'){show('buyer');return}
+  if(location.hash==='#profile'){show('profile');return}
+  show('catalog');
+}
+function renderCabinet(){var ok=S.user&&S.user.role==='author';$('gate').hidden=!!ok;$('cab').hidden=!ok;
+  if(S.user&&S.user.role!=='author'){$('gate').querySelector('h2').textContent='Кабинет продавца';$('gate').querySelector('p').textContent='Этот раздел доступен продавцам. В профиле покупателя доступны чаты и покупки.'}
+  updateUserButton();}
+var DEF_AV='data:image/svg+xml;charset=utf-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="50" fill="#dbeafe"/><circle cx="50" cy="38" r="19" fill="#2563a6"/><path d="M15 96c3-24 17-36 35-36s32 12 35 36" fill="#2563a6"/></svg>');
+function avSrc(){var a={};try{a=JSON.parse(localStorage.getItem('artel_accounts')||'{}')}catch(e){};var acc=(S.user&&a[S.user.mail])||{};return (S.user&&S.user.avatar)||acc.avatar||DEF_AV}
+function updateUserButton(){applyRoleTabs();var b=$('userBtn');if(!S.user){b.textContent='Войти';return}b.textContent='';var im=document.createElement('img');im.className='nav-avatar';im.alt='';im.src=avSrc();b.appendChild(im);b.appendChild(document.createTextNode('Профиль'))}
+function renderProfile(){
+ if(!S.user){openAuth();return}
+ var accounts={};try{accounts=JSON.parse(localStorage.getItem('artel_accounts')||'{}')}catch(e){}
+ var account=accounts[S.user.mail]||{};
+ $('profileName').textContent=S.user.name;$('profileMail').textContent=S.user.mail;
+ $('profileRole').textContent=S.user.role==='author'?'Профиль продавца':'Профиль покупателя';
+ $('profileAvatar').src=avSrc();
+  var seller=S.user.role==='author';$('sellerProfile').hidden=!seller;$('buyerProfile').hidden=seller;
+ if(seller){var own=S.works.filter(function(w){return w.sellerMail===S.user.mail||(w.author===S.user.name&&!w.sellerMail)});$('sellerProducts').innerHTML=own.length?own.map(function(w){return '<div class="profile-product"><div><b>'+esc(w.title)+'</b><div class="meta">'+esc(w.code)+' · '+esc(w.cat)+' · '+rub(w.price)+'</div></div><button class="btn ghost small" data-detail="'+esc(w.code)+'">Открыть</button></div>'}).join(''):'<div class="empty">У вас пока нет опубликованных товаров. Добавьте первую работу.</div>'}
+ else {renderBuyerProfile();$('profileBuyerChats').innerHTML=$('buyerChats').innerHTML;$('profileBuyerPurchases').innerHTML=$('buyerPurchases').innerHTML;}
+}
+function saveProfileField(key,value){if(!S.user)return;S.user[key]=value;save();var field=key==='avatar'?'avatar':key;var payload={};payload[field]=value;api('/profile',{method:'PUT',body:JSON.stringify(payload)}).then(function(d){S.user=d.user;save();updateUserButton()}).catch(function(e){toast(e.message)})}
+
+function purKey(){return 'artel_purchases_'+(S.user?S.user.mail:'')}
+function getPurchased(){try{return JSON.parse(localStorage.getItem(purKey())||'[]')}catch(e){return []}}
+function getReviews(){try{return JSON.parse(localStorage.getItem('artel_reviews')||'{}')}catch(e){return {}}}
+function renderBuyerProfile(){
+  Array.prototype.forEach.call(document.querySelectorAll('.db-purchase-row,.db-chat-row'),function(n){n.remove()});
+  var purchases=getPurchased(),chats={};try{chats=JSON.parse(localStorage.getItem('artel_chats')||'{}')}catch(e){}
+  var suffix='|'+(S.user?S.user.mail:'\u0000');var active=Object.keys(chats).filter(function(k){return k.slice(-suffix.length)===suffix&&chats[k]&&chats[k].length}).map(function(k){var code=k.slice(0,-suffix.length);var w=S.works.filter(function(x){return x.code===code})[0];return {code:code,work:w,messages:chats[k]}});
+  $('buyerChats').innerHTML=active.length?active.map(function(c){return '<div class="buyer-row"><div><b>'+esc(c.work?c.work.title:c.code)+'</b><div class="meta">'+esc(c.work?c.work.author:'Продавец')+' · '+c.messages.length+' сообщений</div></div><button class="btn small" data-chat="'+esc(c.code)+'">Открыть чат</button></div>'}).join(''):'<div class="empty">Активных чатов пока нет. Откройте карточку товара и напишите продавцу.</div>';
+  var reviews=getReviews();
+  $('buyerPurchases').innerHTML=purchases.length?purchases.map(function(code){var w=S.works.filter(function(x){return x.code===code})[0];if(!w)return '';var done=reviews[code];return '<div class="buyer-row purchase-row"><div><b>'+esc(w.title)+'</b><div class="meta">'+esc(w.author)+' · '+rub(w.price)+'</div>'+(done?'<div class="review-done">Ваш отзыв: '+esc(done.rating)+'/5 — '+esc(done.text)+'</div>':'<form class="review-form" data-review="'+esc(code)+'"><label>Оценка <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label>Отзыв <input name="text" maxlength="500" required placeholder="Расскажите о покупке" /></label><button class="btn small" type="submit">Опубликовать отзыв</button></form>')+'</div><button class="btn ghost small" data-detail="'+esc(code)+'">Страница товара</button></div>'}).join(''):'<div class="empty">Покупок пока нет. После оформления заказа товары появятся здесь.</div>';
+  api('/purchases').then(function(d){if((d.purchases||[]).length){var empty=$('buyerPurchases').querySelector('.empty');if(empty)empty.remove()}(d.purchases||[]).forEach(function(p){var row=document.createElement('div');row.className='buyer-row purchase-row db-purchase-row';var review=p.review?'<div class="review-done">Ваш отзыв: '+esc(p.review.rating)+'/5 — '+esc(p.review.comment||'')+'</div>':'<form class="review-form" data-db-review="'+p.purchase_id+'"><label>Оценка <select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label><label>Отзыв <input name="text" maxlength="500" required placeholder="Расскажите о покупке" /></label><button class="btn small" type="submit">Опубликовать отзыв</button></form>';row.innerHTML='<div><b>'+esc(p.title)+'</b><div class="meta">Покупка из базы данных · '+esc(p.status)+'</div>'+review+'</div>'; $('buyerPurchases').appendChild(row)});$('profileBuyerPurchases').innerHTML=$('buyerPurchases').innerHTML}).catch(function(){});
+  api('/conversations').then(function(d){if((d.conversations||[]).length){var empty=$('buyerChats').querySelector('.empty');if(empty)empty.remove()}(d.conversations||[]).forEach(function(c){var row=document.createElement('div');row.className='buyer-row db-chat-row';row.innerHTML='<div><b>'+esc(c.title)+'</b><div class="meta">'+esc(c.seller)+' · '+c.messages+' сообщений</div></div><button class="btn small" data-chat="'+esc(c.code)+'">Открыть чат</button>'; $('buyerChats').appendChild(row)});$('profileBuyerChats').innerHTML=$('buyerChats').innerHTML}).catch(function(){});
+}
+function renderProduct(code){
+  var w=S.works.filter(function(x){return x.code===code})[0];if(!w){$('productPage').innerHTML='<div class="empty">Товар не найден. <a href="#catalog">Вернуться в витрину</a></div>';return}
+  var reviews=getReviews(),r=reviews[code]?'<div class="review-card"><b>Покупатель · '+reviews[code].rating+'/5</b><p>'+esc(reviews[code].text)+'</p></div>':'<div class="empty">Пока нет опубликованных отзывов.</div>';
+  $('productPage').innerHTML='<div class="product-hero"><div class="product-art">'+cover(w)+'</div><div><span class="code">'+esc(w.code)+'</span><h1>'+esc(w.title)+'</h1><p class="meta">Автор: '+esc(w.author)+' · '+esc(w.cat)+(w.place?' · '+esc(w.place):'')+'</p><p class="product-description">'+esc(w.desc||'Авторская работа, созданная участником креативного сообщества Мирнинского района.')+'</p><div class="price product-price">'+rub(w.price)+'</div><div class="product-actions"><div class="cart-slot page" data-slot="'+esc(w.code)+'" data-page="1">'+slotHtml(w.code,true)+'</div><button class="btn ghost" data-chat="'+esc(w.code)+'" type="button">Сообщение продавцу</button></div></div></div><section class="product-info"><h2>О товаре</h2><p>'+esc(w.desc||'На этой странице собрана информация о работе, её авторе и условиях приобретения. Подробное описание может быть добавлено продавцом в карточке товара.')+'</p><h2>Отзывы покупателей</h2>'+r+'</section>';
+}
+$('backCatalog').onclick=function(){location.hash='#catalog'};
+
+function readFile(f){return new Promise(function(res,rej){
+  var r=new FileReader();
+  if(/\.csv$/i.test(f.name)){r.onload=function(){res(csv(String(r.result)))};r.readAsText(f,'utf-8')}
+  else{r.onload=function(){try{var wb=XLSX.read(r.result,{type:'array'});res(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}))}catch(e){rej(e)}};r.readAsArrayBuffer(f)}
+})}
+function csv(t){var L=t.replace(/^\ufeff/,'').split(/\r?\n/).filter(function(l){return l.trim()}),d=L[0].indexOf(';')>-1?';':',',H=L[0].split(d).map(function(s){return s.trim()});
+  return L.slice(1).map(function(l){var c=l.split(d),o={};H.forEach(function(h,i){o[h]=(c[i]||'').trim()});return o})}
+function pick(row,re){for(var k in row){if(re.test(k.toLowerCase()))return row[k]}return ''}
+function num(v){var n=parseFloat(String(v).replace(/\s/g,'').replace(', ','.'));return isNaN(n)?NaN:n}
+
+function process(){
+  var codes={},bad=[],agg={};
+  S.data.b.forEach(function(r){var c=String(pick(r,/код/)).trim();if(c)codes[c]={title:pick(r,/назв/),author:pick(r,/автор/),cat:pick(r,/категор/)||'—'}});
+  S.data.a.forEach(function(r,i){
+    var code=String(pick(r,/код/)).trim(),amt=num(pick(r,/сумм|цена|amount/)),date=pick(r,/дат/),buyer=pick(r,/покуп/),why=null;
+    if(!code)why='Нет кода работы';else if(!codes[code])why='Код «'+code+'» не найден в справочнике';else if(isNaN(amt))why='Сумма не число';else if(amt<=0)why='Сумма не положительная';
+    if(why){bad.push({row:i+2,code:code||'—',amt:pick(r,/сумм|цена|amount/),why:why});return}
+    var a=agg[code]||(agg[code]={code:code,title:codes[code].title,author:codes[code].author,cat:codes[code].cat,n:0,sum:0});a.n++;a.sum+=amt;
+  });
+  var rows=Object.keys(agg).map(function(k){return agg[k]}).sort(function(x,y){return y.sum-x.sum});
+  var total=rows.reduce(function(s,r){return s+r.sum},0);rows.forEach(function(r){r.share=total?r.sum/total*100:0});
+  S.res={rows:rows,bad:bad,total:total,count:rows.reduce(function(s,r){return s+r.n},0),all:S.data.a.length};
+  drawResult();
+}
+function group(rows,key){var m={};rows.forEach(function(r){m[r[key]]=(m[r[key]]||0)+r.sum});return Object.keys(m).map(function(k){return{t:k,v:m[k]}}).sort(function(a,b){return b.v-a.v})}
+function bars(el,list){var mx=list.length?list[0].v:1;el.innerHTML=list.slice(0,8).map(function(x){return '<div class="bar"><span class="t" title="'+esc(x.t)+'">'+esc(x.t)+'</span><span class="track"><span class="fill" style="display:block;width:'+(x.v/mx*100).toFixed(1)+'%"></span></span><span class="v">'+rub(x.v)+'</span></div>'}).join('')}
+function drawResult(){
+  var R=S.res;$('result').hidden=false;
+  $('kpis').innerHTML=[['Выручка',rub(R.total)],['Продаж учтено',R.count+' из '+R.all],['Работ с продажами',R.rows.length],['Ошибок в данных',R.bad.length]].map(function(k){return '<div class="kpi"><b>'+k[1]+'</b><span>'+k[0]+'</span></div>'}).join('');
+  bars($('barsWork'),R.rows.map(function(r){return{t:r.title,v:r.sum}}));bars($('barsAuthor'),group(R.rows,'author'));
+  $('tbl').innerHTML='<tr><th>Код</th><th>Работа</th><th>Автор</th><th>Категория</th><th class="n">Продаж</th><th class="n">Выручка</th><th class="n">Доля</th></tr>'+R.rows.map(function(r){return '<tr><td>'+esc(r.code)+'</td><td>'+esc(r.title)+'</td><td>'+esc(r.author)+'</td><td>'+esc(r.cat)+'</td><td class="n">'+r.n+'</td><td class="n">'+rub(r.sum)+'</td><td class="n">'+r.share.toFixed(1)+'%</td></tr>'}).join('');
+  $('bad').innerHTML=R.bad.length?'<tr><th>Строка</th><th>Код</th><th>Сумма</th><th>Причина</th></tr>'+R.bad.map(function(b){return '<tr><td>'+b.row+'</td><td>'+esc(b.code)+'</td><td>'+esc(b.amt)+'</td><td><span class="bad">'+esc(b.why)+'</span></td></tr>'}).join(''):'<tr><td>Ошибок нет,  все строки учтены.</td></tr>';
+}
+function tableRows(){return [['Код','Работа','Автор','Категория','Продаж','Выручка','Доля,  %']].concat(S.res.rows.map(function(r){return [r.code,r.title,r.author,r.cat,r.n,r.sum,+r.share.toFixed(1)]}))}
+function download(name,blob){
+  try{
+    var url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url)},1000);toast('Файл подготовлен к скачиванию');
+  }catch(e){toast('Не удалось скачать файл')}
+}
+
+var activeChatCode='';
+function chatKey(code){return code+'|'+(S.user?S.user.mail:'')}
+function openChat(code){
+  if(!S.user){openAuth();toast('Войдите как покупатель, чтобы написать продавцу');return}
+  if(S.user.role!=='buyer'){toast('Писать продавцам могут покупатели');return}
+  var w=S.works.filter(function(x){return x.code===code})[0];if(!w)return;
+  activeChatCode=code;$('chatTitle').textContent='Чат с продавцом · '+w.author;$('chatProduct').textContent=w.title+' · '+w.code;
+  renderChatMessages();$('chatModal').hidden=false;$('chatInput').focus();
+}
+async function renderChatMessages(){
+  if(activeChatCode.indexOf('DB-')===0){try{var d=await api('/messages?product_code='+encodeURIComponent(activeChatCode));var msgs=d.messages||[];$('chatMessages').innerHTML=msgs.length?msgs.map(function(m){return '<div class="chat-message">'+(m.mine?'Вы: ':'')+esc(m.text)+'</div>'}).join(''):'<div class="empty">Начните разговор с продавцом</div>';$('chatMessages').scrollTop=$('chatMessages').scrollHeight;return}catch(e){toast(e.message)}}
+  var all={};try{all=JSON.parse(localStorage.getItem('artel_chats')||'{}')}catch(e){}
+  var msgs=all[chatKey(activeChatCode)]||[];
+  $('chatMessages').innerHTML=msgs.length?msgs.map(function(m){return '<div class="chat-message">'+esc(m.text)+'</div>'}).join(''):'<div class="empty">Начните разговор с продавцом</div>';$('chatMessages').scrollTop=$('chatMessages').scrollHeight;
+}
+$('chatClose').onclick=function(){$('chatModal').hidden=true};
+$('chatModal').addEventListener('click',function(e){if(e.target===$('chatModal'))$('chatModal').hidden=true});
+$('chatForm').onsubmit=async function(e){e.preventDefault();var msg=$('chatInput').value.trim();if(!msg)return;if(activeChatCode.indexOf('DB-')===0){try{await api('/messages',{method:'POST',body:JSON.stringify({product_code:activeChatCode,text:msg})});$('chatInput').value='';await renderChatMessages();toast('Сообщение сохранено в базе данных')}catch(err){toast(err.message)}return}var all={};try{all=JSON.parse(localStorage.getItem('artel_chats')||'{}')}catch(x){};var k=chatKey(activeChatCode);all[k]=all[k]||[];all[k].push({text:msg,at:Date.now()});try{localStorage.setItem('artel_chats',JSON.stringify(all))}catch(x){};$('chatInput').value='';renderChatMessages();toast('Сообщение сохранено в этом браузере')};
+document.addEventListener('submit',async function(e){var form=e.target.closest('.review-form');if(!form)return;e.preventDefault();if(!S.user||S.user.role!=='buyer'){toast('Войдите как покупатель, чтобы оставить отзыв');return}if(form.dataset.dbReview){try{await api('/reviews',{method:'POST',body:JSON.stringify({purchase_id:+form.dataset.dbReview,rating:+form.elements.rating.value,comment:form.elements.text.value.trim()})});renderBuyerProfile();toast('Отзыв сохранён в базе данных')}catch(err){toast(err.message)}return}var code=form.dataset.review,purchases=getPurchased();if(purchases.indexOf(code)<0){toast('Отзывы доступны только на купленные товары');return}var reviews=getReviews();reviews[code]={rating:form.elements.rating.value,text:form.elements.text.value.trim(),at:Date.now()};try{localStorage.setItem('artel_reviews',JSON.stringify(reviews))}catch(x){};renderBuyerProfile();toast('Спасибо! Отзыв опубликован')});
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button, a');if(!t)return;
+  if(t.dataset.view){location.hash='#'+t.dataset.view}
+  if(t.dataset.c){S.cat=t.dataset.c;renderChips();renderGrid()}
+  if(t.dataset.add){setQty(t.dataset.add,qtyOf(t.dataset.add)||1);toast('Добавлено в корзину')}
+  if(t.dataset.inc){setQty(t.dataset.inc,qtyOf(t.dataset.inc)+1)}
+  if(t.dataset.dec){setQty(t.dataset.dec,qtyOf(t.dataset.dec)-1)}
+  if(t.dataset.opencart){$('cartPanel').hidden=false;$('authPanel').hidden=true}
+  if(t.dataset.chat){openChat(t.dataset.chat)}
+  if(t.dataset.detail){location.hash='#product/'+encodeURIComponent(t.dataset.detail)}
+  if(t.dataset.rm){setQty(t.dataset.rm,0)}
+});
+$('q').oninput=renderGrid;$('sort').onchange=renderGrid;
+$('cartBtn').onclick=function(){$('cartPanel').hidden=false;$('authPanel').hidden=true};$('cartClose').onclick=function(){$('cartPanel').hidden=true};
+$('checkout').onclick=function(){
+  if(!S.user){$('cartPanel').hidden=true;openAuth();toast('Сначала войдите или зарегистрируйтесь');return}
+  if(S.user.role!=='buyer'){toast('Для покупки войдите как покупатель');return}
+  var purchases=getPurchased();S.cart.forEach(function(code){if(purchases.indexOf(code)<0)purchases.push(code)});try{localStorage.setItem(purKey(),JSON.stringify(purchases))}catch(e){};var dbCodes=S.cart.filter(function(code){return code.indexOf('DB-')===0});if(dbCodes.length)api('/purchases',{method:'POST',body:JSON.stringify({codes:dbCodes})}).catch(function(err){toast('Не удалось сохранить покупку: '+err.message)});
+  S.cart=[];S.qty={};renderCart();syncSlots();$('cartPanel').hidden=true;toast('Заказ добавлен в список покупок');renderBuyerProfile();
+};
+var authMode='register';
+function setAuthMode(mode){authMode=mode;$('authTitle').textContent=mode==='login'?'Вход':'Регистрация';$('authModeToggle').textContent=mode==='login'?'Нет аккаунта? Зарегистрироваться':'Уже есть аккаунт? Войти';$('aName').parentNode.hidden=mode==='login';$('aName').required=mode!=='login';$('forgotOpen').hidden=mode!=='login';if(mode!=='login')$('forgotForm').hidden=true;$('aRole').parentNode.hidden=mode==='login';$('authForm').querySelector('button[type=submit]').textContent=mode==='login'?'Войти':'Создать аккаунт'}
+function openAuth(){ $('authPanel').hidden=false;$('cartPanel').hidden=true;$('authForm').hidden=!!S.user;$('logoutBtn').hidden=!S.user;$('authTitle').textContent=S.user?S.user.name:'Вход';setAuthMode('login');if(S.user){$('forgotOpen').hidden=true;$('forgotForm').hidden=true} }
+$('authModeToggle').onclick=function(){setAuthMode(authMode==='login'?'register':'login')};
+$('userBtn').onclick=function(){if(S.user){location.hash='#profile';renderProfile()}else openAuth()};$('gateBtn').onclick=function(){openAuth();setAuthMode('register')};$('authClose').onclick=function(){$('authPanel').hidden=true};
+$('authForm').onsubmit=async function(e){e.preventDefault();$('forgotForm').hidden=true;var mail=$('aMail').value.trim().toLowerCase(),pass=$('aPass').value;try{var data;if(authMode==='register'){data=await api('/register',{method:'POST',body:JSON.stringify({name:$('aName').value.trim(),mail:mail,pass:pass,role:$('aRole').value})})}else{data=await api('/login',{method:'POST',body:JSON.stringify({mail:mail,pass:pass})})}S.user=data.user;save();$('authPanel').hidden=true;renderCabinet();renderBuyerProfile();updateUserButton();location.hash='#profile';renderProfile();toast('Добро пожаловать, '+S.user.name)}catch(err){toast(err.message)}};
+$('logoutBtn').onclick=function(){logout()};
+function logout(){api('/logout',{method:'POST',body:'{}'}).catch(function(){});S.user=null;try{localStorage.removeItem('artel_user')}catch(e){}$('authPanel').hidden=true;$('authForm').reset();$('forgotForm').hidden=true;setAuthMode('login');updateUserButton();renderCabinet();location.hash='#catalog'}
+$('profileLogout').onclick=logout;
+$('addProductFromProfile').onclick=function(){location.hash='#cabinet';show('cabinet');setTimeout(function(){var t=$('wTitle');if(t)t.focus()},50)};
+$('avatarInput').onchange=function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Выберите файл изображения');return}if(f.size>500000){toast('Изображение должно быть меньше 500 КБ');return}var reader=new FileReader();reader.onload=function(){saveProfileField('avatar',reader.result);renderProfile();updateUserButton();toast('Аватар обновлён')};reader.readAsDataURL(f)};
+$('forgotOpen').onclick=function(){var open=$('forgotForm').hidden;setAuthMode('login');$('forgotForm').hidden=!open;if(open){$('forgotMail').value=$('aMail').value;$('forgotMail').focus()}};
+$('forgotForm').onsubmit=function(e){e.preventDefault();toast('Восстановление пароля требует подтверждения почты. Обратитесь к администратору сайта.');};
+var workImg='';
+$('wImg').onchange=function(){
+  var f=this.files&&this.files[0];workImg='';$('wImgPreview').hidden=true;
+  if(!f)return;
+  if(!/^image\/(png|jpeg|webp)$/.test(f.type)){toast('Выберите картинку PNG, JPG или WebP');this.value='';return}
+  var fr=new FileReader();
+  fr.onload=function(){
+    var im=new Image();
+    im.onload=function(){
+      var max=900,k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+      var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(im,0,0,c.width,c.height);
+      workImg=c.toDataURL('image/jpeg',0.85);
+      $('wImgPreview').src=workImg;$('wImgPreview').hidden=false;
+    };
+    im.onerror=function(){toast('Не удалось прочитать картинку')};
+    im.src=fr.result;
+  };
+  fr.readAsDataURL(f);
+};
+$('addForm').onsubmit=async function(e){e.preventDefault();try{await api('/products',{method:'POST',body:JSON.stringify({title:$('wTitle').value.trim(),price:+$('wPrice').value,description:$('wDesc').value.trim(),image:workImg,category:$('wCat').value,location:$('wPlace').value})});var d=await api('/products');S.works=S.works.filter(function(w){return w.code.indexOf('DB-')!==0}).concat(d.products||[]);save();renderGrid();renderProfile();$('addForm').reset();workImg='';$('wImgPreview').hidden=true;$('wImgPreview').removeAttribute('src');toast('Работа добавлена в базу данных')}catch(err){toast(err.message)}};
+function ready(){$('runBtn').disabled=!(S.data.a&&S.data.b);$('dropA').classList.toggle('ok',!!S.data.a);$('dropB').classList.toggle('ok',!!S.data.b)}
+function onFile(k){return function(e){var f=e.target.files[0];if(!f)return;readFile(f).then(function(d){S.data[k]=d;ready()}).catch(function(){S.data[k]=null;ready();toast('Не удалось прочитать файл')})}}
+$('fileA').onchange=onFile('a');$('fileB').onchange=onFile('b');
+$('runBtn').onclick=process;
+$('sampleBtn').onclick=function(){
+  S.data.b=S.works.map(function(w){return{'Код':w.code,'Название':w.title,'Автор':w.author,'Категория':w.cat}});
+  var a=[],seed=7;function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<60;i++){var w=S.works[Math.floor(rnd()*S.works.length)];a.push({'Дата':'2026-11-'+String(1+Math.floor(rnd()*17)).padStart(2,'0'),'Код работы':w.code,'Покупатель':'Покупатель '+(i+1),'Сумма':w.price})}
+  a.push({'Дата':'2026-11-05','Код работы':'','Покупатель':'Покупатель 61','Сумма':500},{'Дата':'2026-11-06','Код работы':'Z-999','Покупатель':'Покупатель 62','Сумма':300},{'Дата':'2026-11-07','Код работы':'A-102','Покупатель':'Покупатель 63','Сумма':'abc'},{'Дата':'2026-11-08','Код работы':'A-103','Покупатель':'Покупатель 64','Сумма':-50});
+  S.data.a=a;ready();process();toast('Пример загружен и обработан')};
+$('csvBtn').onclick=function(){var t='﻿'+tableRows().map(function(r){return r.join(';')}).join('\n');download('raspredelenie.csv',new Blob([t],{type:'text/csv'}))};
+$('xlsxBtn').onclick=function(){if(!window.XLSX){toast('Библиотека XLSX недоступна,  скачайте CSV');return}var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(tableRows()),'Распределение');if(S.res.bad.length)XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['Строка','Код','Сумма','Причина']].concat(S.res.bad.map(function(b){return [b.row,b.code,b.amt,b.why]}))),'Ошибки');var out=XLSX.write(wb,{bookType:'xlsx',type:'array'});download('raspredelenie.xlsx',new Blob([out]))};
+$('copyBtn').onclick=function(){var t=tableRows().map(function(r){return r.join('\t')}).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast('Таблица скопирована')}).catch(function(){var r=document.createRange();r.selectNodeContents($('tbl'));var s=getSelection();s.removeAllRanges();s.addRange(r);toast('Таблица выделена,  нажмите Ctrl+C')})};
+$('wCat').innerHTML=CATS.map(function(c){return '<option>'+c+'</option>'}).join('');
+$('wPlace').innerHTML=SET.map(function(c){return '<option>'+c+'</option>'}).join('');
+$('setSel').innerHTML='<option value="">Все поселения района</option>'+SET.map(function(c){return '<option>'+c+'</option>'}).join('');
+$('setSel').onchange=function(){S.set=this.value;renderGrid()};
+(function(){var m=/^#s-([a-z]+)$/.exec(location.hash);if(m&&SLUG[m[1]]){S.set=SLUG[m[1]];$('setSel').value=S.set}})();
+window.addEventListener('hashchange',route);
+renderChips();renderGrid();renderCart();renderCabinet();updateUserButton();route();
+  Promise.all([api('/session'),api('/products')]).then(function(results){S.user=results[0].user||null;S.works=S.works.filter(function(w){return w.code.indexOf('DB-')!==0}).concat(results[1].products||[]);save();updateUserButton();renderGrid();renderCabinet();route()}).catch(function(){toast(location.protocol==='file:'?'Страница открыта как файл. Откройте http://localhost:3000':'Не удалось подключиться к серверу')});
+})();
+  </script>
+  <footer class="mk-footer">
+   <span>
+    &copy; 2026 &middot;
+    <strong>
+     АРТЕЛЬ
+    </strong>
+    &middot; Единая платформа креативных индустрий
+   </span>
+   <span>
+    Мирнинский район &middot; Республика Саха (Якутия)
+   </span>
+  </footer>
+ </body>
+</html>

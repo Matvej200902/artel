@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Артель</title>
+    <link rel="icon" type="image/png" href="icon30x40.png"/>
+    <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="main.css"/>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a class="logo" href="#">Артель</a>
+        <nav>
+          <ul>
+            <li><a href="#creators">Креаторы</a></li>
+            <li><a href="#collab">Коллаборации</a></li>
+            <li><a href="#events">События</a></li>
+            <li><a href="#partners">Партнёры</a></li>
+          </ul>
+        </nav>
+        <div class="nav-actions">
+          <button class="btn btn-ghost btn-sm" id="kartaTheme" type="button" aria-label="Сменить тему">Тёмная тема</button>
+          <a class="btn btn-ghost btn-sm" href="Артель.html">Витрина</a>
+        </div>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div>
+        <span class="kicker">Цифровая экосистема креативных индустрий</span>
+        <h1>
+          Креативная карта
+          <span class="accent">Мирного</span>
+        </h1>
+        <p>
+          Невидимый фундамент креативной экономики района: здесь таланты находят заказчиков, партнёров и аудиторию — не уезжая из Мирного, Удачного, Айхала и Светлого.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#join">Присоединиться</a>
+          <a class="btn btn-ghost" href="#creators">Смотреть креаторов</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <b>120+</b>
+            <span>креаторов в базе</span>
+          </div>
+          <div class="stat">
+            <b>9</b>
+            <span>поселений района</span>
+          </div>
+          <div class="stat">
+            <b>40+</b>
+            <span>коллабораций</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="icon1.png" alt=""/>
+      </div>
+    </div>
+
+    <section id="modules">
+      <div class="section-head">
+        <span class="kicker">Как это работает</span>
+        <h2>Пять модулей экосистемы</h2>
+        <p>
+          От каталога талантов до биржи коллабораций — всё, чтобы креаторы видели друг друга, а заказчики — их работы.
+        </p>
+      </div>
+      <div class="modules">
+        <div class="module">
+          <div class="ico">🗺️</div>
+          <h3>Карта креаторов</h3>
+          <p>Каталог талантов по категориям и городам района с портфолио и контактами.</p>
+        </div>
+        <div class="module">
+          <div class="ico">🖼️</div>
+          <h3>Витрина работ</h3>
+          <p>Галерея проектов, кураторские подборки «Сделано в Мирном» и кейсы коллабораций.</p>
+        </div>
+        <div class="module">
+          <div class="ico">🤝</div>
+          <h3>Биржа коллабораций</h3>
+          <p>Креатор публикует идею и ищет соавтора: оператора, дизайнера, площадку.</p>
+        </div>
+        <div class="module">
+          <div class="ico">📅</div>
+          <h3>События и обучение</h3>
+          <p>Афиша ЛисФеста и Маркетов, курсы, гранты и «Календарь возможностей».</p>
+        </div>
+        <div class="module">
+          <div class="ico">🏛️</div>
+          <h3>Партнёры и ресурсы</h3>
+          <p>АЛРОСА, администрация, вузы, площадки и оборудование для творчества.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="creators">
+      <div class="section-head">
+        <span class="kicker">Карта креаторов</span>
+        <h2>Таланты Мирнинского района</h2>
+        <p>
+          Найдите креатора по категории и населённому пункту. Каждый профиль — с портфолио и возможностью написать напрямую.
+        </p>
+      </div>
+      <div class="filters" id="catFilters">
+        <button class="chip active" data-c="">Все категории</button>
+        <button class="chip" data-c="Фото/Видео">Фото/Видео</button>
+        <button class="chip" data-c="Музыка">Музыка</button>
+        <button class="chip" data-c="Мода">Мода</button>
+        <button class="chip" data-c="Народные мастера">Народные мастера</button>
+        <button class="chip" data-c="Дизайн">Дизайн</button>
+        <button class="chip" data-c="Кино">Кино</button>
+      </div>
+      <div aria-label="Поселения" class="filters" id="setFilters">
+        <button class="chip active" data-s="">Все поселения</button>
+        <button class="chip" data-s="Мирный" data-slug="mirny">Мирный</button>
+        <button class="chip" data-s="Удачный" data-slug="udachny">Удачный</button>
+        <button class="chip" data-s="Айхал" data-slug="aykhal">Айхал</button>
+        <button class="chip" data-s="Алмазный" data-slug="almazny">Алмазный</button>
+        <button class="chip" data-s="Чернышевский" data-slug="chernyshevsky">Чернышевский</button>
+        <button class="chip" data-s="Светлый" data-slug="svetly">Светлый</button>
+        <button class="chip" data-s="Ботуобуя" data-slug="botuobuya">Ботуобуя</button>
+        <button class="chip" data-s="Садынский" data-slug="sadynsky">Садынский</button>
+        <button class="chip" data-s="Чуонинский" data-slug="chuona">Чуонинский</button>
+      </div>
+      <div class="creators" id="creatorList">
+        <div class="creator-card" data-c="Фото/Видео" data-s="Мирный">
+          <div class="creator-cover" style="background:linear-gradient(135deg,#16834a,#5bb381)">📷</div>
+          <div class="creator-body">
+            <div class="role">Фотограф · Видеограф</div>
+            <h3>Айсен Николаев</h3>
+            <div class="place">📍 Мирный</div>
+            <div class="tags">
+              <span class="tag">Портрет</span>
+              <span class="tag">Реклама</span>
+              <span class="tag">Аэросъёмка</span>
+            </div>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#">Портфолио</a>
+              <a class="btn btn-ghost btn-sm" href="#">Написать</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="creator-card" data-c="Народные мастера" data-s="Светлый">
+          <div class="creator-cover" style="background:linear-gradient(135deg,#2e7d32,#66bb6a)">🧵</div>
+          <div class="creator-body">
+            <div class="role">Народный мастер</div>
+            <h3>Туяара Иванова</h3>
+            <div class="place">📍 Светлый</div>
+            <div class="tags">
+              <span class="tag">Бисер</span>
+              <span class="tag">Сувениры</span>
+              <span class="tag">Якутские мотивы</span>
+            </div>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#">Портфолио</a>
+              <a class="btn btn-ghost btn-sm" href="#">Написать</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="creator-card" data-c="Мода" data-s="Удачный">
+          <div class="creator-cover" style="background:linear-gradient(135deg,#db2777,#f472b6)">👗</div>
+          <div class="creator-body">
+            <div class="role">Дизайнер одежды</div>
+            <h3>Саяна Петрова</h3>
+            <div class="place">📍 Удачный</div>
+            <div class="tags">
+              <span class="tag">Апсайклинг</span>
+              <span class="tag">Лукбуки</span>
+              <span class="tag">Мерч</span>
+            </div>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#">Портфолио</a>
+              <a class="btn btn-ghost btn-sm" href="#">Написать</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="creator-card" data-c="Кино" data-s="Айхал">
+          <div class="creator-cover" style="background:linear-gradient(135deg,#ea580c,#fb923c)">🎬</div>
+          <div class="creator-body">
+            <div class="role">Режиссёр · Монтажёр</div>
+            <h3>Дьулус Афанасьев</h3>
+            <div class="place">📍 Айхал</div>
+            <div class="tags">
+              <span class="tag">Клипы</span>
+              <span class="tag">Короткий метр</span>
+              <span class="tag">Колористика</span>
+            </div>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#">Портфолио</a>
+              <a class="btn btn-ghost btn-sm" href="#">Написать</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="creator-card" data-c="Музыка" data-s="Алмазный">
+          <div class="creator-cover" style="background:linear-gradient(135deg,#2563eb,#60a5fa)">🎵</div>
+          <div class="creator-body">
+            <div class="role">Музыкант · Саунд-продюсер</div>
+            <h3>Ньургун Слепцов</h3>
+            <div class="place">📍 Алмазный</div>
+            <div class="tags">
+              <span class="tag">Хомус</span>
+              <span class="tag">Электроника</span>
+              <span class="tag">Запись</span>
+            </div>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#">Портфолио</a>
+              <a class="btn btn-ghost btn-sm" href="#">Написать</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="creator-card" data-c="Дизайн" data-s="Чернышевский">
+          <div class="creator-cover" style="background:linear-gradient(135deg,#0d9488,#5eead4)">🎨</div>
+          <div class="creator-body">
+            <div class="role">Графический дизайнер</div>
+            <h3>Алина Егорова</h3>
+            <div class="place">📍 Чернышевский</div>
+            <div class="tags">
+              <span class="tag">Айдентика</span>
+              <span class="tag">Упаковка</span>
+              <span class="tag">Иллюстрация</span>
+            </div>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#">Портфолио</a>
+              <a class="btn btn-ghost btn-sm" href="#">Написать</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="creator-card" data-c="Музыка" data-s="Мирный">
+          <div class="creator-cover" style="background:linear-gradient(135deg,#1f9d5b,#9bd8b4)">🎤</div>
+          <div class="creator-body">
+            <div class="role">Вокалистка</div>
+            <h3>Айталина Макарова</h3>
+            <div class="place">📍 Мирный</div>
+            <div class="tags">
+              <span class="tag">Эстрада</span>
+              <span class="tag">Олонхо</span>
+              <span class="tag">Концерты</span>
+            </div>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#">Портфолио</a>
+              <a class="btn btn-ghost btn-sm" href="#">Написать</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="creator-card" data-c="Народные мастера" data-s="Чуонинский">
+          <div class="creator-cover" style="background:linear-gradient(135deg,#92400e,#d97706)">🪵</div>
+          <div class="creator-body">
+            <div class="role">Резчик по дереву</div>
+            <h3>Степан Кычкин</h3>
+            <div class="place">📍 Чуонинский</div>
+            <div class="tags">
+              <span class="tag">Чороны</span>
+              <span class="tag">Сувениры</span>
+              <span class="tag">Ножи</span>
+            </div>
+            <div class="creator-actions">
+              <a class="btn btn-primary btn-sm" href="#">Портфолио</a>
+              <a class="btn btn-ghost btn-sm" href="#">Написать</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="empty" hidden="" id="noCreators" style="grid-column:1/-1;padding:28px;text-align:center;color:var(--muted);border:1px dashed #cbd5e1;border-radius:14px">
+          В этом поселении пока нет креаторов с такой категорией.
+          <a href="#join" style="color:var(--diamond);font-weight:600">Стать первым</a>
+        </div>
+      </div>
+    </section>
+    <section id="collab">
+      <div class="section-head">
+        <span class="kicker">Биржа коллабораций</span>
+        <h2>Найди соавтора</h2>
+        <p>
+          Креаторы публикуют идеи и ищут тех, кто поможет усилить проект.
+        </p>
+      </div>
+      <div class="collab-board">
+        <div class="collab">
+          <div class="need">Ищу оператора</div>
+          <h3>Съёмка клипа для молодой группы</h3>
+          <p>
+            Нужен оператор с камерой для съёмки клипа в Мирном. Идея и монтаж — свои. Бюджет обсуждаем.
+          </p>
+          <a class="btn btn-ghost btn-sm" href="#">Откликнуться</a>
+        </div>
+        <div class="collab">
+          <div class="need">Ищу дизайнера</div>
+          <h3>Упаковка сувенирной линейки</h3>
+          <p>
+            Народный мастер ищет дизайнера для создания упаковки и бренда сувениров с якутскими мотивами.
+          </p>
+          <a class="btn btn-ghost btn-sm" href="#">Откликнуться</a>
+        </div>
+        <div class="collab">
+          <div class="need">Ищу площадку</div>
+          <h3>Поп-ап маркет молодых брендов</h3>
+          <p>
+            Ищем помещение в Мирном для проведения поп-ап маркета одежды и аксессуаров на 1 день.
+          </p>
+          <a class="btn btn-ghost btn-sm" href="#">Откликнуться</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="events">
+      <div class="section-head">
+        <span class="kicker">События и обучение</span>
+        <h2>Календарь возможностей</h2>
+        <p>
+          Фестивали, маркеты, мастер-классы и гранты для креаторов района.
+        </p>
+      </div>
+      <div class="events">
+        <div class="event">
+          <div class="date">
+            <b>12</b>
+            <span>дек</span>
+          </div>
+          <div class="info">
+            <h3>ЛисФест — фестиваль креативных индустрий</h3>
+            <p>Мирный · Маркет, выставка, музыкальная программа</p>
+          </div>
+          <span class="badge">Фестиваль</span>
+        </div>
+        <div class="event">
+          <div class="date">
+            <b>18</b>
+            <span>дек</span>
+          </div>
+          <div class="info">
+            <h3>Мастер-класс «Портфолио креатора»</h3>
+            <p>Онлайн · Как показать работы заказчику</p>
+          </div>
+          <span class="badge">Обучение</span>
+        </div>
+        <div class="event">
+          <div class="date">
+            <b>25</b>
+            <span>дек</span>
+          </div>
+          <div class="info">
+            <h3>Маркет в Мирном</h3>
+            <p>Мирный · Локальные бренды и народные мастера</p>
+          </div>
+          <span class="badge">Маркет</span>
+        </div>
+        <div class="event">
+          <div class="date">
+            <b>15</b>
+            <span>янв</span>
+          </div>
+          <div class="info">
+            <h3>Грант на креативный проект</h3>
+            <p>Приём заявок · До 300 000 ₽ на реализацию идеи</p>
+          </div>
+          <span class="badge">Грант</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="partners">
+      <div class="section-head">
+        <span class="kicker">Экосистема</span>
+        <h2>Партнёры платформы</h2>
+        <p>
+          Вместе создаём среду, где креаторы могут расти, не покидая район.
+        </p>
+      </div>
+      <div class="partners">
+        <div class="partner">АЛРОСА</div>
+        <div class="partner">Администрация Мирнинского района</div>
+        <div class="partner">Управление культуры</div>
+        <div class="partner">Центр предпринимательских инициатив</div>
+        <div class="partner">Вузы и колледжи района</div>
+        <div class="partner">Квартал труда · Якутск</div>
+      </div>
+    </section>
+
+    <section id="join" style="padding-top:0">
+      <div class="cta">
+        <h2>Стань частью креативной карты</h2>
+        <p>
+          Заполни заявку, добавь портфолио и найди заказчиков, партнёров и единомышленников в Мирнинском районе.
+        </p>
+        <a class="btn btn-primary" href="#">Оставить заявку</a>
+      </div>
+    </section>
+    <script>
+      (function(){
+        var SLUG={
+          mirny:'Мирный',udachny:'Удачный',aykhal:'Айхал',almazny:'Алмазный',
+          chernyshevsky:'Чернышевский',svetly:'Светлый',botuobuya:'Ботуобуя',
+          sadynsky:'Садынский',chuona:'Чуонинский'
+        };
+        var cat='',set='';
+        function apply(){
+          var n=0;
+          document.querySelectorAll('.creator-card').forEach(function(c){
+            var ok=(!cat||c.dataset.c===cat)&&(!set||c.dataset.s===set);
+            c.hidden=!ok;
+            if(ok)n++;
+          });
+          document.getElementById('noCreators').hidden=n>0;
+        }
+        function wire(sel,key){
+          document.querySelectorAll(sel+' .chip').forEach(function(chip){
+            chip.addEventListener('click',function(){
+              document.querySelectorAll(sel+' .chip').forEach(function(c){
+                c.classList.remove('active');
+              });
+              chip.classList.add('active');
+              if(key==='c')cat=chip.dataset.c||'';
+              else set=chip.dataset.s||'';
+              apply();
+            });
+          });
+        }
+        wire('#catFilters','c');
+        wire('#setFilters','s');
+        var m=/^#s-([a-z]+)$/.exec(location.hash);
+        if(m&&SLUG[m.at(1)]){
+          set=SLUG[m.at(1)];
+          document.querySelectorAll('#setFilters .chip').forEach(function(c){
+            c.classList.toggle('active',c.dataset.s===set);
+          });
+          apply();
+        }
+      })();
+    </script>
+
+    <footer class="mk-footer">
+      <span>
+        <strong>АРТЕЛЬ</strong> · Единая платформа креативных индустрий
+      </span>
+      <span>
+        Мирнинский район · Республика Саха (Якутия)
+      </span>
+    </footer>
+
+    <script id="karta-theme">
+      /* Тема общая с витриной (ключ artel_theme): переключение на любой странице меняет обе */
+      (function(){
+        var KEY='artel_theme',root=document.documentElement,btn=document.getElementById('kartaTheme');
+        function get(){try{return localStorage.getItem(KEY)==='dark'?'dark':'light'}catch(e){return 'light'}}
+        function apply(th){
+          if(th==='dark')root.setAttribute('data-theme','dark');else root.removeAttribute('data-theme');
+          if(btn)btn.textContent=th==='dark'?'Светлая тема':'Тёмная тема';
+        }
+        apply(get());
+        window.addEventListener('storage',function(e){if(e.key===KEY)apply(get())});
+        if(btn)btn.addEventListener('click',function(){
+          var next=get()==='dark'?'light':'dark';
+          try{localStorage.setItem(KEY,next)}catch(e){}
+          apply(next);
+        });
+      })();
+    </script>
+  </body>
+</html>
